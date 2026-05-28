@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Library | Natural Health Solutions | 30+ Health Conditions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F4F8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .top-bar {
+            background: #0A1C3A;
+            color: white;
+            padding: 10px 0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .main-nav {
+            background: white;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0A1C3A;
+        }
+
+        .logo span {
+            color: #008080;
+        }
+
+        .nav-links a {
+            margin-left: 28px;
+            text-decoration: none;
+            color: #0A1C3A;
+            font-weight: 500;
+        }
+
+        .cta-wa {
+            background: #25D366;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            color: #0A1C3A;
+        }
+
+        .search-box {
+            margin: 30px 0;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 1px solid #E2E8F0;
+            font-size: 16px;
+        }
+
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .health-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            transition: 0.3s;
+            border: 1px solid #E2E8F0;
+        }
+
+        .health-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .health-icon {
+            font-size: 2rem;
+            color: #008080;
+            margin-bottom: 16px;
+        }
+
+        .health-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #0A1C3A;
+        }
+
+        .causes {
+            background: #F8FAFE;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .solution {
+            color: #008080;
+            font-weight: 600;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .btn-health {
+            background: #008080;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .footer {
+            background: #0A1C3A;
+            color: #94A3B8;
+            padding: 50px 0 30px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .whatsapp-sticky {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .health-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">🌿 Natural Health Solutions • Locations: Accra & Tamale • Call/WhatsApp 0544053165</div>
+
+    <div class="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <h1>NATURAL HEALTH <span>SOLUTIONS</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="health.html">Health Library</a>
+                <a href="https://wa.me/2330544053165" target="_blank" class="cta-wa"><i class="fab fa-whatsapp"></i>
+                    0544053165</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <h1><i class="fas fa-book-open"></i> Natural Health Encyclopedia</h1>
+            <p>Comprehensive guide to common health conditions and natural solutions with Forever Living products</p>
+        </div>
+        <div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Search for a health condition..."
+                onkeyup="filterHealth()"></div>
+        <div id="healthGrid" class="health-grid"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Natural Health Solutions — Authorized Forever Living Partner, Ghana</p>
+            <p><strong>Locations:</strong> Accra (Head Office) | Tamale (Branch)</p>
+            <p><a href="mailto:eldasunk@gmail.com" style="color:#5DC0C0;">📧 eldasunk@gmail.com</a> | <a
+                    href="https://wa.me/2330544053165" style="color:#25D366;">📞 0544053165</a></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2330544053165" class="whatsapp-sticky"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        const healthData = [
+            { name: "Erectile Dysfunction", icon: "fa-mars", causes: "Poor circulation, stress, low testosterone, diabetes, anxiety.", solution: "ARGI+ (L-arginine) improves blood flow. Vitolize Men supports testosterone. Arctic Sea Omega-3 improves circulation." },
+            { name: "Low Sperm Count", icon: "fa-microscope", causes: "Hormonal imbalance, varicocele, lifestyle factors, stress, heat exposure.", solution: "Vitolize Men with Zinc supports normal fertility. VITAL-5 provides complete nutrition. ARGI+ improves blood flow." },
+            { name: "Prostate Enlargement", icon: "fa-prostate", causes: "Aging, hormonal changes (DHT), inflammation, family history.", solution: "Vitolize Men with Saw Palmetto, Pygeum, and Pumpkin seed oil supports prostate function." },
+            { name: "Prostate Cancer", icon: "fa-exclamation-triangle", causes: "Age >50, family history, diet high in red meat, inflammation.", solution: "Vitolize Men with Lycopene (antioxidant). Arctic Sea Omega-3s reduce inflammation." },
+            { name: "Menstrual Disorders", icon: "fa-female", causes: "Hormonal imbalance, stress, fibroids, PCOS, poor nutrition.", solution: "Vitolize Women with Vitamin B6 regulates hormonal activity. Aloe Berry Nectar cleanses reproductive system." },
+            { name: "Female Infertility", icon: "fa-baby-carriage", causes: "Hormonal imbalance, PCOS, blocked tubes, fibroids, age, thyroid issues.", solution: "Vitolize Women (Folic acid essential for pregnancy). Aloe Berry Nectar cleanses reproductive organs." },
+            { name: "Fibroid", icon: "fa-uterus", causes: "Excess estrogen, genetics, hormonal imbalance, obesity, vitamin D deficiency.", solution: "Aloe Berry Nectar balances hormones. VITAL-5 supports reproductive health. C9 Cleanse helps eliminate excess estrogen." },
+            { name: "Vaginal Discharge", icon: "fa-shield-alt", causes: "Yeast infection, bacterial vaginosis, STDs, hormonal changes, antibiotics.", solution: "Aloe Berry Nectar with cranberry cleanses urinary tract. Active Pro-B probiotics restore healthy vaginal flora." },
+            { name: "Diabetes", icon: "fa-droplet", causes: "High blood sugar, insulin resistance, obesity, poor diet, lack of exercise.", solution: "Aloe vera gel helps lower blood glucose. C9 Cleanse supports weight loss. Forever Lite Ultra provides balanced nutrition." },
+            { name: "High Blood Pressure", icon: "fa-tachometer-alt", causes: "High salt intake, obesity, stress, lack of exercise, genetics.", solution: "Arctic Sea Omega-3s support healthy blood pressure. Aloe vera improves circulation. C9 weight loss reduces pressure." },
+            { name: "High Cholesterol", icon: "fa-heart", causes: "Poor diet (saturated fats), lack of exercise, genetics, obesity, smoking.", solution: "Arctic Sea Omega-3 supports healthy cholesterol. Aloe vera reduces LDL. Garlic Thyme supports heart health." },
+            { name: "Heart Disease", icon: "fa-heartbeat", causes: "High cholesterol, high blood pressure, smoking, diabetes, obesity.", solution: "Arctic Sea + VITAL-5 + Garlic Thyme. C9 Cleanse for weight management. Aloe vera supports circulation." },
+            { name: "Stroke", icon: "fa-brain", causes: "High blood pressure, high cholesterol, diabetes, smoking, atrial fibrillation.", solution: "Arctic Sea Omega-3s support circulatory system. Aloe vera improves blood circulation." },
+            { name: "Ulcer", icon: "fa-stomach", causes: "H. pylori bacteria, NSAID medications, excess stomach acid, stress, spicy foods.", solution: "Aloe Vera Gel soothes and heals stomach lining. Active Pro-B probiotics balance gut bacteria." },
+            { name: "Piles / Hemorrhoids", icon: "fa-chart-simple", causes: "Constipation, straining during bowel movements, pregnancy, low-fiber diet.", solution: "Aloe Vera Gel soothes inflammation. Forever Fiber prevents constipation. C9 Cleanse regulates bowel movements." },
+            { name: "Weight Reduction", icon: "fa-weight-scale", causes: "Calorie surplus, slow metabolism, poor diet, lack of exercise, hormonal imbalance.", solution: "C9 Cleanse 9-day program + F15 Fitness 15-day program + Forever Lite Ultra protein for meal replacement." },
+            { name: "Low Energy / Fatigue", icon: "fa-battery-quarter", causes: "Poor nutrition, stress, lack of sleep, nutrient deficiencies (B12, iron).", solution: "VITAL-5 provides complete nutrition. B-12 Plus supports cellular energy. Aloe vera boosts energy metabolism." },
+            { name: "Arthritis", icon: "fa-bone", causes: "Autoimmune response (rheumatoid), wear and tear (osteoarthritis), age, obesity, genetics.", solution: "Arctic Sea Omega-3s reduce joint inflammation. Forever Move with glucosamine. Aloe Heat Lotion for relief." },
+            { name: "Acne / Pimples", icon: "fa-face-frown", causes: "Hormonal changes, excess oil production, bacteria, clogged pores, stress, poor diet.", solution: "Aloe Vera Gelly reduces inflammation. Aloe Propolis Creme heals scars. Aloe Liquid Soap gently cleanses." },
+            { name: "Eczema", icon: "fa-hand", causes: "Dry skin, immune dysfunction, allergies, stress, weather changes, genetics.", solution: "Aloe Vera Gelly soothes itching. Aloe Body Lotion provides deep moisture. Arctic Sea reduces inflammation." },
+            { name: "Psoriasis", icon: "fa-splotches", causes: "Autoimmune condition, genetics, stress, infections, skin injuries, medications.", solution: "Aloe Vera Gelly reduces scaling. Arctic Sea Omega-3s calm immune response. C9 Cleanse supports detoxification." },
+            { name: "Dry Skin", icon: "fa-droplet", causes: "Cold weather, harsh soaps, aging, dehydration, low humidity, medical conditions.", solution: "Aloe Body Lotion provides deep hydration. Aloe Moisturizing Lotion for daily use. Active HA locks in moisture." },
+            { name: "Wrinkles / Aging Skin", icon: "fa-clock", causes: "Aging, sun damage, smoking, loss of collagen, genetics, repeated facial expressions.", solution: "Active HA plumps skin. Royal Jelly has anti-aging properties. R3 Factor with alpha-hydroxy acids renews skin." },
+            { name: "Sunburn", icon: "fa-sun", causes: "Overexposure to UV rays, lack of sun protection, fair skin, midday sun exposure.", solution: "Aloe Vera Gelly cools and heals sunburn. Aloe First Spray provides relief. Aloe Sunscreen SPF30 for prevention." }
+        ];
+
+        function renderHealth() {
+            document.getElementById("healthGrid").innerHTML = healthData.map(c => `
+        <div class="health-card" data-name="${c.name.toLowerCase()}">
+            <div class="health-icon"><i class="fas ${c.icon}"></i></div>
+            <h3>${c.name}</h3>
+            <div class="causes"><strong>⚠️ Causes:</strong> ${c.causes}</div>
+            <div class="solution"><strong>🌿 Natural Solution:</strong> ${c.solution}</div>
+            <a href="https://wa.me/2330544053165?text=I%20need%20help%20with%20${encodeURIComponent(c.name)}" class="btn-health" target="_blank"><i class="fab fa-whatsapp"></i> Get Remedy on WhatsApp</a>
+        </div>
+    `).join("");
+        }
+
+        function filterHealth() {
+            const term = document.getElementById("searchInput").value.toLowerCase();
+            document.querySelectorAll(".health-card").forEach(card => {
+                card.style.display = card.getAttribute("data-name").includes(term) ? "block" : "none";
+            });
+        }
+        renderHealth();
+    </script>
+</body>
+
+</html>

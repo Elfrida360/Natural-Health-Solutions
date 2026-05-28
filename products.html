@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | Natural Health Solutions | Forever Living Ghana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F4F8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .top-bar {
+            background: #0A1C3A;
+            color: white;
+            padding: 10px 0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .main-nav {
+            background: white;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0A1C3A;
+        }
+
+        .logo span {
+            color: #008080;
+        }
+
+        .nav-links a {
+            margin-left: 28px;
+            text-decoration: none;
+            color: #0A1C3A;
+            font-weight: 500;
+        }
+
+        .cta-wa {
+            background: #25D366;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 40px 0 20px;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 15px;
+        }
+
+        .cat-tab {
+            background: none;
+            border: none;
+            padding: 8px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 40px;
+        }
+
+        .cat-tab.active {
+            background: #008080;
+            color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            border: 1px solid #E2E8F0;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #008080;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0A1C3A;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #008080;
+            margin: 8px 0;
+        }
+
+        .product-price small {
+            font-size: 11px;
+            color: #475569;
+        }
+
+        .product-desc {
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .detail-view {
+            background: white;
+            border-radius: 28px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .detail-title {
+            font-size: 1.8rem;
+            color: #0A1C3A;
+            margin-bottom: 12px;
+        }
+
+        .detail-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #008080;
+            margin: 15px 0;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .detail-box {
+            background: #F8FAFE;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .detail-box h3 {
+            margin-bottom: 12px;
+            color: #0A1C3A;
+            font-size: 1.1rem;
+        }
+
+        .detail-box ul {
+            padding-left: 20px;
+        }
+
+        .detail-box li {
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .btn-order {
+            background: #25D366;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .btn-back {
+            background: #E2E8F0;
+            color: #0A1C3A;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+
+        .footer {
+            background: #0A1C3A;
+            color: #94A3B8;
+            padding: 50px 0 30px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .whatsapp-sticky {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .back-to-grid {
+            background: #008080;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-name {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">🌿 Natural Health Solutions • Locations: Accra & Tamale • Call/WhatsApp 0544053165 • $1 =
+        GH₵11.66</div>
+
+    <div class="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <h1>NATURAL HEALTH <span>SOLUTIONS</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="health.html">Health Library</a>
+                <a href="https://wa.me/2330544053165" target="_blank" class="cta-wa"><i class="fab fa-whatsapp"></i>
+                    0544053165</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Natural Health Solutions — Authorized Forever Living Partner, Ghana</p>
+            <p><strong>Locations:</strong> Accra (Head Office) | Tamale (Branch)</p>
+            <p><a href="mailto:eldasunk@gmail.com" style="color:#5DC0C0;">📧 eldasunk@gmail.com</a> | <a
+                    href="https://wa.me/2330544053165" style="color:#25D366;">📞 0544053165</a></p>
+            <p style="font-size:12px;">Exchange rate: $1 USD = GH₵11.66</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2330544053165" class="whatsapp-sticky"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        const USD_TO_GHS = 11.66;
+        function formatPrice(usd) {
+            const ghs = (usd * USD_TO_GHS).toFixed(0);
+            return `<div class="product-price">GH₵${parseInt(ghs).toLocaleString()} <small>($${usd} USD)</small></div>`;
+        }
+
+        // ============================================
+        // COMPLETE PRODUCT DATABASE - ALL PRODUCTS FROM CATALOGUE
+        // ============================================
+
+        const productsDB = {
+            // ==================== ALOE VERA DRINKS (Page 5-8) ====================
+            "ALOE VERA GEL": { priceUsd: 41, cat: "aloe", desc: "99.7% pure inner leaf aloe vera", benefits: ["Contains over 200 compounds", "Supports digestive health", "Boosts immune system", "Natural detoxification"], ingredients: ["Stabilized Aloe Vera Gel", "Sorbitol", "Ascorbic Acid", "Citric Acid"], usage: "Shake well. Drink 60-120ml daily on empty stomach. Refrigerate after opening.", bestFor: ["Digestive health", "Immune support", "Detox"] },
+            "ALOE BERRY NECTAR": { priceUsd: 41, cat: "aloe", desc: "Aloe vera with cranberry and apple", benefits: ["Urinary tract health", "Rich in OPC antioxidants", "Supports women's health"], ingredients: ["Stabilized Aloe Vera Gel", "Fructose", "Cranberry & Apple Juice Concentrates"], usage: "Shake well. Drink 60-120ml daily. Refrigerate after opening.", bestFor: ["UTI prevention", "Women's wellness"] },
+            "FOREVER ALOE BITS N' PEACHES": { priceUsd: 40, cat: "aloe", desc: "Aloe vera with real peach bits", benefits: ["Contains pure aloe bits", "Great for children", "Digestive health"], ingredients: ["Stabilized Aloe Vera Gel", "Fructose", "Natural Peach Flavor", "Peach Concentrate"], usage: "Shake well. Serve chilled or over ice.", bestFor: ["Kids", "Family wellness"] },
+            "FOREVER FREEDOM": { priceUsd: 59, cat: "aloe", desc: "Aloe with glucosamine for joint health", benefits: ["Supports joint mobility", "Contains Glucosamine & Chondroitin", "MSM for connective tissue"], ingredients: ["Aloe Vera Gel", "Glucosamine Sulfate", "Chondroitin Sulfate", "MSM", "Vitamin C"], usage: "Shake well. Drink 60ml daily. Contains shellfish.", bestFor: ["Arthritis", "Joint pain"] },
+            "ALOE BLOSSOM HERBAL TEA": { priceUsd: 29, cat: "aloe", desc: "Naturally caffeine-free herbal tea", benefits: ["Zero calories", "Caffeine-free", "Relaxing and soothing"], ingredients: ["Cinnamon", "Orange Peel", "Cloves", "Blackberry Leaf", "Aloe Blossoms", "Chamomile"], usage: "Steep 1 tea bag in hot water for 3-5 minutes.", bestFor: ["Relaxation", "Sleep"] },
+            "FOREVER POMESTEEN POWER": { priceUsd: 38, cat: "aloe", desc: "Super antioxidant fruit blend", benefits: ["Pomegranate & mangosteen", "High ORAC value", "Rich in xanthones"], ingredients: ["Aloe Vera Gel", "Pomegranate", "Mangosteen", "Berry juices"], usage: "Take 30ml daily before meals.", bestFor: ["Antioxidant support", "Immune health"] },
+            "FOREVER ALOE2GO": { priceUsd: 3.50, cat: "aloe", desc: "Convenient single-serving aloe pouch", benefits: ["Portable pouch", "Ready to drink", "Ultimate antioxidant cocktail"], ingredients: ["Aloe Vera Gel", "Pear Juice", "Pomegranate", "Mangosteen"], usage: "Tear at notch and drink. Refrigerate unused portion.", bestFor: ["On-the-go", "Travel"] },
+            "FAB ENERGY DRINK": { priceUsd: 7.60, cat: "aloe", desc: "Natural energy boost with guarana", benefits: ["Immediate & long-term energy", "Guarana for natural boost", "ADX7 Technology"], ingredients: ["Carbonated Water", "Aloe Vera Gel", "Guarana Extract", "Taurine", "B-vitamins"], usage: "One to three cans per day. Not for children or pregnant women.", bestFor: ["Energy boost", "Pre-workout"] },
+            "FAB X ENERGY DRINK": { priceUsd: 7.60, cat: "aloe", desc: "Zero sugar, zero calorie energy drink", benefits: ["No calories", "No sugar", "No carbs", "ADX7 Technology"], ingredients: ["Carbonated Water", "Aloe Vera Gel", "Guarana", "Sucralose", "B-vitamins"], usage: "One to three cans per day. Not for children or pregnant women.", bestFor: ["Low-carb lifestyle", "Keto friendly"] },
+
+            // ==================== NUTRITIONAL SUPPLEMENTS (Pages 10-21) ====================
+            "FOREVER NATURE-MIN": { priceUsd: 29, cat: "supplements", desc: "Trace minerals from natural seabed deposits", benefits: ["Contains trace minerals", "Supports bone health", "Regulates body fluids"], ingredients: ["Natural Sea Mineral Deposit", "Crossarmellose Sodium"], usage: "Six tablets daily as dietary supplement.", bestFor: ["Mineral deficiency", "Bone health"] },
+            "FOREVER ARCTIC SEA": { priceUsd: 50, cat: "supplements", desc: "Omega-3 fatty acids from fish, calamari & olive oil", benefits: ["33% more DHA", "Heart health", "Brain function", "Reduces inflammation"], ingredients: ["Fish oil", "Calamari oil", "Olive oil"], usage: "Take 2 softgels with meals three times daily.", bestFor: ["Heart health", "Brain health"] },
+            "FOREVER ABSORBENT-C": { priceUsd: 28, cat: "supplements", desc: "Vitamin C with oat bran for better absorption", benefits: ["Powerful antioxidant", "Supports healthy skin", "Maintains connective tissue"], ingredients: ["Natural Oat Bran", "Ascorbic Acid", "Citrus Bioflavonoids"], usage: "One tablet three times daily.", bestFor: ["Immune support", "Skin health"] },
+            "FOREVER A-BETA-CARE": { priceUsd: 31, cat: "supplements", desc: "Vitamins A, E and Selenium", benefits: ["Supports healthy skin", "Antioxidant protection", "Supports circulatory system"], ingredients: ["Soybean Oil", "Vitamin E", "Beta Carotene", "Selenium"], usage: "One softgel twice daily.", bestFor: ["Skin health", "Eye health"] },
+            "FOREVER CARDIOHEALTH": { priceUsd: 55, cat: "supplements", desc: "CoQ10 for cardiovascular health", benefits: ["Supports healthy homocysteine levels", "Coenzyme Q10", "Heart-healthy antioxidants"], ingredients: ["CoQ10", "Vitamin B6", "B12", "Folic Acid", "Grape Seed Extract"], usage: "Mix one packet into Aloe Vera Gel daily.", bestFor: ["Heart health"] },
+            "FOREVER GARLIC-THYME": { priceUsd: 30, cat: "supplements", desc: "Odorless garlic and thyme supplement", benefits: ["Powerful antioxidant", "Odorless softgel", "Supports fat metabolism"], ingredients: ["Garlic Concentrate", "Thyme Powder", "Canola Oil"], usage: "One softgel with each meal.", bestFor: ["Heart health", "Immune support"] },
+            "FIELDS OF GREENS": { priceUsd: 21, cat: "supplements", desc: "Barley grass, wheat grass and alfalfa", benefits: ["Excellent green food source", "Rich in chlorophyll", "Antioxidant"], ingredients: ["Barley Grass", "Wheat Grass", "Alfalfa", "Cayenne"], usage: "One tablet twice a day.", bestFor: ["Detox", "Energy"] },
+            "FOREVER B-12 PLUS": { priceUsd: 25, cat: "supplements", desc: "Vitamin B12 with Folic Acid", benefits: ["Reduces homocysteine levels", "Supports nerve function", "Essential for vegetarians"], ingredients: ["Vitamin B12", "Folic Acid"], usage: "One to two tablets daily after meals.", bestFor: ["Energy", "Nerve health"] },
+            "FOREVER CALCIUM": { priceUsd: 39, cat: "supplements", desc: "Calcium with vitamins C & D for bone health", benefits: ["Supports bone structure", "Clinically proven quantities", "Improved absorption"], ingredients: ["Di-Calcium Malate", "Vitamin C", "Vitamin D"], usage: "Take 3 to 4 tablets daily.", bestFor: ["Bone health", "Osteoporosis prevention"] },
+            "FOREVER ACTIVE PRO-B": { priceUsd: 59, cat: "supplements", desc: "6 strains of beneficial bacteria", benefits: ["Promotes digestive health", "6 probiotic strains", "No refrigeration needed"], ingredients: ["Lactobacillus Acidophilus", "Bifidobacterium Longum"], usage: "Take one beadlet daily on empty stomach. Do not chew.", bestFor: ["Digestive health", "After antibiotics"] },
+            "FOREVER GIN-CHIA": { priceUsd: 31, cat: "supplements", desc: "Golden chia and ginseng blend", benefits: ["Powerful antioxidant", "Increases stamina", "Supports circulation"], ingredients: ["Chia Seed", "Oriental Ginseng", "Siberian Ginseng"], usage: "One tablet three times daily.", bestFor: ["Energy", "Stamina"] },
+            "FOREVER LYCIUM PLUS": { priceUsd: 31, cat: "supplements", desc: "Lycium fruit with licorice flavonoid", benefits: ["Powerful antioxidant", "Supports eyesight", "Good source of phytonutrients"], ingredients: ["Lycium Extract", "Licorice Flavonoid Extract"], usage: "One tablet three times a day.", bestFor: ["Eye health", "Skin health"] },
+            "FOREVER GINKGO PLUS": { priceUsd: 31, cat: "supplements", desc: "Ginkgo biloba brain tonic", benefits: ["Enhances blood supply to brain", "Supports circulation", "Energy level booster"], ingredients: ["Ginkgo Biloba Extract", "Reishi Mushroom", "Schisandra"], usage: "One tablet twice a day.", bestFor: ["Memory", "Brain health"] },
+            "FOREVER KIDS": { priceUsd: 24, cat: "supplements", desc: "Chewable multivitamin for children", benefits: ["No artificial colors or preservatives", "Phytonutrient base", "Contains iron"], ingredients: ["Vitamins A,C,D,E,B", "Calcium", "Iron", "Zinc"], usage: "Children 2-4: 2 tablets daily. Ages 4+: 4 tablets daily.", bestFor: ["Kids' health", "Growth"] },
+            "FOREVER ECHINACEA SUPREME": { priceUsd: 30, cat: "supplements", desc: "Immune support with echinacea", benefits: ["Supports immune function", "Contains Goldenseal", "Grape Seed Extract"], ingredients: ["Echinacea Purpurea", "Echinacea Angustifolia", "Goldenseal"], usage: "Take 1 tablet two times daily. Take 2-week break after 4-8 weeks.", bestFor: ["Immune support"] },
+            "FOREVER MULTI-MACA": { priceUsd: 43, cat: "supplements", desc: "Peruvian maca for energy & libido", benefits: ["Known as sex herb of Incas", "Promotes libido", "Increases stamina"], ingredients: ["Maca Root", "Tribulus Terrestris", "Saw Palmetto"], usage: "Two tablets every day with water.", bestFor: ["Low libido", "Energy"] },
+            "FOREVER VISION": { priceUsd: 58, cat: "supplements", desc: "Eye health with bilberry and lutein", benefits: ["Supports normal eyesight", "Contains bilberry", "Lutein & zeaxanthin"], ingredients: ["Bilberry Extract", "Lutein", "Zeaxanthin", "Astaxanthin"], usage: "Take two tablets daily.", bestFor: ["Eye health", "Computer users"] },
+            "FOREVER ACTIVE HA": { priceUsd: 55, cat: "supplements", desc: "Hyaluronic acid for joints and skin", benefits: ["Lubricates joints", "Moisturizes skin", "Low molecular weight HA"], ingredients: ["Hyaluronic Acid", "Ginger Oil", "Turmeric"], usage: "Two softgels daily.", bestFor: ["Joint health", "Skin hydration"] },
+            "FOREVER NATURE'S 18": { priceUsd: 34, cat: "supplements", desc: "Antioxidants from 18 fruits & vegetables", benefits: ["Antioxidant equivalent of 5 servings", "Chewable great taste"], ingredients: ["Grape", "Apple", "Blueberry", "Cranberry", "Carrot", "Broccoli"], usage: "Chew two tablets twice daily.", bestFor: ["Daily antioxidants"] },
+            "FOREVER IMMUBLEND": { priceUsd: 37, cat: "supplements", desc: "Immune system support", benefits: ["Supports immune function", "Lactoferrin", "Maitake mushrooms"], ingredients: ["Lactoferrin", "Maitake", "Shiitake", "Vitamin C", "Zinc"], usage: "Take 2 tablets daily.", bestFor: ["Immune support"] },
+            "FOREVER DAILY": { priceUsd: 32, cat: "supplements", desc: "55 essential nutrients with AOS Complex", benefits: ["Blend of 55 nutrients", "Essential vitamins and minerals", "Aloe oligosaccharide complex"], ingredients: ["Vitamins A,C,D,E,K,B", "Calcium", "Magnesium", "Zinc"], usage: "Take 2 tablets daily.", bestFor: ["Nutritional gaps"] },
+            "FOREVER THERM": { priceUsd: 46, cat: "supplements", desc: "B-vitamins for energy metabolism", benefits: ["Energy metabolism", "B-complex", "Weight loss support"], ingredients: ["Vitamin B6", "Vitamin B12", "Vitamin C"], usage: "Take 1-2 tablets with meals.", bestFor: ["Weight loss", "Metabolic boost"] },
+
+            // ==================== WEIGHT MANAGEMENT (Pages 44-46) ====================
+            "C9 CLEANSE": { priceUsd: 194, cat: "weight", desc: "Complete 9-day cleansing program", benefits: ["Lose 4-10 lbs in 9 days", "Cleanses digestive system", "Resets metabolism"], ingredients: ["Aloe Vera Gel (3 bottles)", "Forever Lite Ultra", "Garcinia Plus"], usage: "Follow 9-day protocol guide.", bestFor: ["Weight loss starter", "Detox"] },
+            "FOREVER GARCINIA PLUS": { priceUsd: 49, cat: "weight", desc: "Natural appetite suppressant", benefits: ["Contains HCA", "Inhibits fat conversion", "Natural appetite suppressant"], ingredients: ["Garcinia Cambogia Extract", "Chromium Picolinate"], usage: "One softgel three times daily before meals.", bestFor: ["Weight loss", "Appetite control"] },
+            "FOREVER LEAN": { priceUsd: 67, cat: "weight", desc: "Blocks absorption of fat and carbs", benefits: ["Blocks fat absorption", "Blocks carb absorption", "Chromium for blood sugar"], ingredients: ["Indian Fig Extract", "White Kidney Bean Extract", "Chromium"], usage: "Take 4 capsules with water immediately before meal.", bestFor: ["Weight management"] },
+            "FOREVER LITE ULTRA VANILLA": { priceUsd: 49, cat: "weight", desc: "Plant-based protein shake - Vanilla", benefits: ["100% RDI of vitamins", "18 amino acids", "Aminotein for absorption"], ingredients: ["Soy Protein Isolate", "Fructose", "Aminogen"], usage: "Mix 1 scoop with 10 oz skim milk.", bestFor: ["Meal replacement", "Weight loss"] },
+            "FOREVER LITE ULTRA CHOCOLATE": { priceUsd: 49, cat: "weight", desc: "Plant-based protein shake - Chocolate", benefits: ["100% RDI of vitamins", "18 amino acids", "Delicious chocolate flavor"], ingredients: ["Soy Protein Isolate", "Cocoa Powder", "Aminogen"], usage: "Mix 1 scoop with 10 oz skim milk.", bestFor: ["Meal replacement", "Weight loss"] },
+            "F15 BEGINNER": { priceUsd: 236, cat: "weight", desc: "15-day fitness program - Beginner", benefits: ["For beginners", "No equipment needed", "15-day plan"], ingredients: ["Aloe Vera Gel", "Lite Ultra", "Therm", "Garcinia"], usage: "Follow 15-day fitness guide.", bestFor: ["Fitness beginners"] },
+            "F15 INTERMEDIATE": { priceUsd: 236, cat: "weight", desc: "15-day fitness program - Intermediate", benefits: ["For experienced", "Advanced workouts"], ingredients: ["Aloe Vera Gel", "Lite Ultra", "Therm"], usage: "Follow 15-day plan.", bestFor: ["Weight loss plateau"] },
+            "F15 ADVANCED": { priceUsd: 236, cat: "weight", desc: "15-day fitness program - Advanced", benefits: ["For athletes", "Intense workouts"], ingredients: ["Aloe Vera Gel", "Lite Ultra", "Therm"], usage: "Follow advanced plan.", bestFor: ["Athletes"] },
+            "R3 FACTOR SKIN CREME": { priceUsd: 52, cat: "weight", desc: "Alpha-hydroxy acid skin defense creme", benefits: ["Retains moisture", "Restores resilience", "Renews appearance"], ingredients: ["Aloe Vera Gel", "Glycolic Acid", "Vitamin A", "Vitamin E"], usage: "Apply to face and neck morning and night.", bestFor: ["Anti-aging", "Skin renewal"] },
+
+            // ==================== BEE PRODUCTS (Pages 22-23) ====================
+            "FOREVER BEE POLLEN": { priceUsd: 24, cat: "bee", desc: "Nutrient-dense bee pollen", benefits: ["Complete food", "B-complex vitamins", "Minerals and enzymes"], ingredients: ["Bee Pollen", "Honey", "Royal Jelly"], usage: "Begin with 1/4 tablet, increase to one tablet three times daily.", bestFor: ["Energy", "Nutritional boost"] },
+            "FOREVER BEE PROPOLIS": { priceUsd: 52, cat: "bee", desc: "Natural immune support", benefits: ["Natural immune support", "Fortified with Royal Jelly", "5000 year history"], ingredients: ["Bee Propolis", "Honey", "Royal Jelly"], usage: "One tablet twice a day.", bestFor: ["Immune support", "Oral health"] },
+            "FOREVER ROYAL JELLY": { priceUsd: 52, cat: "bee", desc: "Queen bee's super food", benefits: ["One of most complete foods", "Easily absorbed", "Anti-aging"], ingredients: ["Royal Jelly", "Sorbitol", "Fructose"], usage: "One tablet twice a day.", bestFor: ["Anti-aging", "Energy"] },
+            "FOREVER BEE HONEY": { priceUsd: 28, cat: "bee", desc: "100% pure natural honey", benefits: ["Pure honey", "Natural sweetener", "Quick energy"], ingredients: ["Pure Honey"], usage: "Eat alone or as natural sweetener.", bestFor: ["Natural sweetener", "Energy"] },
+
+            // ==================== PERSONAL CARE (Pages 24-35) ====================
+            "FOREVER BRIGHT TOOTHGEL": { priceUsd: 12.40, cat: "personal", desc: "Aloe-based toothpaste", benefits: ["Contains bee propolis", "Whitens teeth", "Promotes gum health"], ingredients: ["Aloe Vera Gel", "Hydrated Silica", "Bee Propolis"], usage: "Brush teeth after meals.", bestFor: ["Oral hygiene"] },
+            "ALOE EVER-SHIELD DEODORANT": { priceUsd: 11.70, cat: "personal", desc: "Aloe-based deodorant stick", benefits: ["No aluminum salts", "Won't stain clothes", "All-day protection"], ingredients: ["Aloe Vera Gel", "Propylene Glycol", "Sodium Stearate"], usage: "Apply under arms daily.", bestFor: ["Daily protection"] },
+            "AVOCADO FACE & BODY SOAP": { priceUsd: 10.90, cat: "personal", desc: "100% pure avocado butter soap", benefits: ["Rich in vitamins A,B,D,E", "Antioxidants", "Moisturizes"], ingredients: ["Avocado Butter", "Aloe Vera"], usage: "Apply to face or body.", bestFor: ["Dry skin"] },
+            "ALOE HAND & FACE SOAP": { priceUsd: 30.20, cat: "personal", desc: "Moisturizing hand and face cleanser", benefits: ["pH-balanced", "Non-irritating", "Biodegradable"], ingredients: ["Aloe Vera Gel", "Sodium C14-16 Olefin Sulfonate"], usage: "Dispense small amount, lather, rinse.", bestFor: ["Daily cleansing"] },
+            "ALOE BATH GELEE": { priceUsd: 19.50, cat: "personal", desc: "Soothing bath and shower gel", benefits: ["Gentle formula", "Moisturizing", "Removes dead skin cells"], ingredients: ["Aloe Vera Gel", "Ivy Extract", "Seaweed Extract"], usage: "Apply to loofah, massage body.", bestFor: ["Bath", "Shower"] },
+            "FOREVER ALOE SCRUB": { priceUsd: 22.50, cat: "personal", desc: "Natural exfoliator with jojoba beads", benefits: ["Natural exfoliator", "Removes dead skin cells", "Gentle enough for daily use"], ingredients: ["Aloe Vera Gel", "Hydrogenated Jojoba Oil", "Vitamin E"], usage: "Apply to wet face, massage gently, rinse.", bestFor: ["Exfoliation"] },
+            "FOREVER MARINE MASK": { priceUsd: 23, cat: "personal", desc: "Deep cleansing marine mineral mask", benefits: ["Deep cleansing", "Natural sea minerals", "Sea kelp and algae"], ingredients: ["Aloe Vera Gel", "Bentonite", "Sea Kelp", "Honey"], usage: "Apply to face, let dry 15-20 minutes, remove.", bestFor: ["Deep cleansing"] },
+            "ALOE LIPS": { priceUsd: 5.60, cat: "personal", desc: "Lip balm with jojoba", benefits: ["Moisturizing", "Soothes chapped lips", "All-season protection"], ingredients: ["Aloe Vera Extract", "Jojoba Oil", "Beeswax"], usage: "Apply to lips regularly.", bestFor: ["Chapped lips"] },
+            "ALOE LOTION": { priceUsd: 29, cat: "personal", desc: "All-purpose concentrated skin lotion", benefits: ["Moisturizer for face and body", "After-sun moisturizer", "Very soothing"], ingredients: ["Aloe Vera Gel", "Jojoba Oil", "Vitamin E", "Collagen"], usage: "Apply liberally, massage until absorbed.", bestFor: ["Dry skin"] },
+            "ALOE MOISTURIZING LOTION": { priceUsd: 23.30, cat: "personal", desc: "Rich moisturizing lotion", benefits: ["Moisturizer for face and body", "Excellent for hands", "Rich texture"], ingredients: ["Aloe Vera Gel", "Jojoba Oil", "Apricot Oil", "Vitamin E"], usage: "Apply to face, hands or body.", bestFor: ["Daily moisturizer"] },
+            "GENTLEMAN'S PRIDE": { priceUsd: 24.10, cat: "personal", desc: "Alcohol-free aftershave lotion", benefits: ["Alcohol-free", "Soothes and moisturizes", "Masculine scent"], ingredients: ["Aloe Vera Gel", "Rosemary Extract", "Chamomile"], usage: "Apply liberally after shaving.", bestFor: ["Men's grooming"] },
+            "ALOE VERA GELLY": { priceUsd: 23.30, cat: "personal", desc: "Pure aloe vera gel for skin", benefits: ["Soothes minor skin irritations", "Moisturizes and conditions", "First aid uses"], ingredients: ["Aloe Vera Gel", "Glycerin", "Vitamin E"], usage: "Cleanse skin, apply gel, repeat as needed.", bestFor: ["Burns", "Cuts", "Sunburn"] },
+            "ALOE PROPOLIS CREME": { priceUsd: 31.40, cat: "personal", desc: "Aloe and bee propolis moisturizer", benefits: ["Combines aloe and propolis", "Excellent moisturizer", "Vitamins A and E"], ingredients: ["Aloe Vera Gel", "Bee Propolis", "Chamomile", "Vitamin A", "Vitamin E"], usage: "Apply liberally as needed.", bestFor: ["Dry skin"] },
+            "ALOE SUNSCREEN SPF30": { priceUsd: 26, cat: "personal", desc: "SPF 30 sunscreen with aloe", benefits: ["SPF 30 protection", "Blocks UVA and UVB", "Water resistant"], ingredients: ["Aloe Vera Gel", "Octyl Methoxycinnamate", "Zinc Oxide"], usage: "Apply 15-30 minutes before sun exposure.", bestFor: ["Sun protection"] },
+            "ALOE SUNSCREEN SPRAY SPF30": { priceUsd: 28, cat: "personal", desc: "Convenient spray sunscreen", benefits: ["SPF 30 protection", "Full spectrum UVA/UVB", "Very water resistant"], ingredients: ["Avobenzone", "Homosalate", "Octisalate", "Aloe Vera"], usage: "Shake well. Spray generously before sun exposure.", bestFor: ["Easy application"] },
+            "ALOE HEAT LOTION": { priceUsd: 23.30, cat: "personal", desc: "Warming massage lotion", benefits: ["Ideal massage lotion", "Soothes tired muscles", "Deep heating agents"], ingredients: ["Aloe Vera Gel", "Methyl Salicylate", "Menthol", "Eucalyptus Oil"], usage: "Apply liberally and massage into skin.", bestFor: ["Muscle pain"] },
+            "ALOE MSM GEL": { priceUsd: 20, cat: "personal", desc: "MSM gel for soothing relief", benefits: ["Clear non-staining formula", "Contains MSM and aloe", "Soothing relief"], ingredients: ["Aloe Vera Gel", "MSM", "Tea Tree Oil", "Rosemary Extract"], usage: "Apply liberally and massage into skin.", bestFor: ["Joint pain", "Arthritis"] },
+            "ALOE-JOJOBA SHAMPOO": { priceUsd: 24, cat: "personal", desc: "pH-balanced aloe shampoo", benefits: ["Mild cleansing", "Suitable for all hair types", "Strengthens hair"], ingredients: ["Aloe Vera Gel", "Jojoba Oil", "Panthenol"], usage: "Apply to wet hair, massage, rinse.", bestFor: ["All hair types"] },
+            "ALOE-JOJOBA CONDITIONING RINSE": { priceUsd: 24, cat: "personal", desc: "Aloe conditioning rinse", benefits: ["pH-balanced", "Extra moisturizing", "Soft shiny hair"], ingredients: ["Aloe Vera Gel", "Jojoba Oil", "Hydrolyzed Wheat Protein"], usage: "After shampooing, leave 2-3 minutes, rinse.", bestFor: ["Conditioning"] },
+            "ALOE FIRST SPRAY": { priceUsd: 23, cat: "personal", desc: "First aid soothing spray", benefits: ["Soothes minor skin irritations", "Contains bee propolis", "Good for first aid kit"], ingredients: ["Aloe Vera Gel", "Bee Propolis", "Allantoin", "11 Plant Extracts"], usage: "Apply liberally to skin as needed.", bestFor: ["First aid"] },
+            "FOREVER HAND SANITIZER": { priceUsd: 6.80, cat: "personal", desc: "Aloe and honey hand sanitizer", benefits: ["Kills 99.99% of germs", "Aloe soothes", "Honey moisturizes"], ingredients: ["Ethyl Alcohol", "Aloe Vera", "Honey"], usage: "Wet hands thoroughly, rub until dry.", bestFor: ["Hand hygiene"] },
+            "FOREVER EPILBANC": { priceUsd: 32, cat: "personal", desc: "Dark spot corrector", benefits: ["Evens skin tone", "Diminishes dark spots", "Natural botanical extracts"], ingredients: ["Aloe Vera Gel", "Arbutin", "Rumex Occidentalis", "Vitamin E"], usage: "Apply morning and night to cleansed skin.", bestFor: ["Dark spots"] },
+            "FOREVER ALLURING EYES": { priceUsd: 35, cat: "personal", desc: "Under-eye cream for wrinkles", benefits: ["Reduces fine lines", "Reduces under-eye circles", "Reduces puffiness"], ingredients: ["Aloe Vera Gel", "Jojoba Esters", "Sodium Hyaluronate", "Vitamin E"], usage: "Pat on and smooth gently around eye areas.", bestFor: ["Under-eye circles"] },
+            "FOREVER ALPHA-E FACTOR": { priceUsd: 40, cat: "personal", desc: "Antioxidant skin oil", benefits: ["Powerful antioxidants", "Enhances elasticity", "Suitable for sensitive skin"], ingredients: ["Vitamin E", "Vitamin A", "Vitamin C", "Borage Oil"], usage: "Apply a couple drops to face or neck.", bestFor: ["Anti-aging"] },
+            "ALOE BODY TONER": { priceUsd: 24, cat: "personal", desc: "Warming body toner for firming", benefits: ["Tones and firms skin", "Warming agents", "Herbal complexes"], ingredients: ["Aloe Vera Gel", "Ivy Extract", "Cinnamon Oil", "Capsicum"], usage: "Use with Aloe Body Toning Kit.", bestFor: ["Body firming"] },
+            "ALOE BODY CONDITIONING CREME": { priceUsd: 24, cat: "personal", desc: "Conditioning cream for body", benefits: ["Reduces appearance of cellulite", "Effective massage cream", "Non-greasy"], ingredients: ["Aloe Vera Gel", "Ivy Extract", "Ginger Oil", "Cinnamon Oil"], usage: "Use after body toning process.", bestFor: ["Massage"] },
+
+            // ==================== MEN'S HEALTH (Page 20) ====================
+            "VITOLIZE MEN": { priceUsd: 50, cat: "men", desc: "Complete men's vitality supplement", benefits: ["Supports prostate health", "Promotes healthy urinary flow", "Zinc for fertility"], ingredients: ["Saw Palmetto", "Pygeum", "Pumpkin Seed Oil", "Zinc", "Lycopene"], usage: "Two softgels daily.", bestFor: ["Prostate health", "Male vitality"] },
+            "FOREVER ARGI+": { priceUsd: 92, cat: "men", desc: "L-Arginine for nitric oxide production", benefits: ["Miracle Molecule", "Supports blood flow", "Male sexual function"], ingredients: ["L-Arginine", "Pomegranate Extract", "Red Wine Extract"], usage: "One scoop mixed with 8oz water or Aloe drink daily.", bestFor: ["Circulation", "Sexual health"] },
+
+            // ==================== WOMEN'S HEALTH (Page 20) ====================
+            "VITOLIZE WOMEN": { priceUsd: 51, cat: "women", desc: "Complete women's vitality supplement", benefits: ["Hormone balance", "Supports PMS", "Menopause support", "Urinary tract health"], ingredients: ["Cranberry Powder", "Apple Powder", "Passionflower", "Schisandra", "Iron", "Calcium"], usage: "Two tablets twice daily.", bestFor: ["Women's health", "Hormonal balance"] },
+
+            // ==================== SKIN CARE (Pages 36-43) ====================
+            "R3 FACTOR SKIN DEFENSE CREME": { priceUsd: 52, cat: "skincare", desc: "Alpha-hydroxy acid skin defense creme", benefits: ["Retains moisture", "Restores resilience", "Renews appearance"], ingredients: ["Aloe Vera Gel", "Glycolic Acid", "Vitamin A", "Vitamin E"], usage: "Apply to face and neck morning and night.", bestFor: ["Anti-aging"] },
+            "FOREVER ALLURING EYES": { priceUsd: 35, cat: "skincare", desc: "Revitalizing under-eye cream", benefits: ["Reduces fine lines", "Reduces under-eye circles", "Reduces puffiness"], ingredients: ["Aloe Vera Gel", "Jojoba Esters", "Sodium Hyaluronate"], usage: "Pat on and smooth gently around eye areas.", bestFor: ["Under-eye circles"] },
+            "FOREVER ALPHA-E FACTOR": { priceUsd: 40, cat: "skincare", desc: "Skin-replenishing antioxidant oil", benefits: ["Combats free radical damage", "Enhances elasticity", "Moisturizes"], ingredients: ["Vitamin E", "Vitamin A", "Vitamin C", "Borage Oil"], usage: "Apply a couple drops to face or neck.", bestFor: ["Anti-aging"] },
+            "FOREVER EPILBANC": { priceUsd: 32, cat: "skincare", desc: "Dark spot corrector", benefits: ["Evens skin tone", "Diminishes dark spots", "Natural botanical extracts"], ingredients: ["Aloe Vera Gel", "Arbutin", "Rumex Occidentalis"], usage: "Apply morning and night to cleansed skin.", bestFor: ["Dark spots"] },
+            "ALOE FLEUR DE JOUVENCE COLLECTION": { priceUsd: 250, cat: "skincare", desc: "Complete 6-piece facial skin care system", benefits: ["Cleanse", "Tone", "Firm", "Recover"], ingredients: ["Aloe Cleanser", "Rehydrating Toner", "Firming Day Lotion", "Recovering Night Creme", "Mask Powder", "Aloe Activator"], usage: "Follow 6-step beauty regime.", bestFor: ["Complete facial care"] },
+            "SONYA ALOE PURIFYING CLEANSER": { priceUsd: 28, cat: "skincare", desc: "Gentle aloe cleanser", benefits: ["Removes makeup", "No overdrying", "With fruit extracts"], ingredients: ["Aloe Vera", "Fruit Extracts"], usage: "Massage over face, wipe off, rinse.", bestFor: ["Daily cleansing"] },
+            "SONYA ALOE REFRESHING TONER": { priceUsd: 25, cat: "skincare", desc: "Alcohol-free toner", benefits: ["Alcohol-free", "With white tea", "Provides vital moisture"], ingredients: ["Aloe Vera", "White Tea"], usage: "Apply to cotton ball, apply to face.", bestFor: ["Toning"] },
+            "SONYA ALOE NOURISHING SERUM": { priceUsd: 35, cat: "skincare", desc: "Moisturizing serum", benefits: ["With white tea", "Preserves moisture", "Youthful appearance"], ingredients: ["Aloe Vera", "White Tea"], usage: "Apply 3 pumps to face.", bestFor: ["Serum"] },
+            "SONYA ALOE BALANCING CREAM": { priceUsd: 32, cat: "skincare", desc: "Moisture balancing cream", benefits: ["Revitalizing extracts", "Advanced moisturizers", "Maintains moisture balance"], ingredients: ["Aloe Vera", "Revitalizing Extracts"], usage: "Apply to face and neck.", bestFor: ["Daily moisturizer"] },
+            "SONYA ALOE DEEP-CLEANSING EXFOLIATOR": { priceUsd: 30, cat: "skincare", desc: "Gentle exfoliator with jojoba beads", benefits: ["Deep cleansing", "Gentle exfoliation", "Natural jojoba beads"], ingredients: ["Aloe Vera", "Jojoba Beads"], usage: "Use 2 times weekly.", bestFor: ["Exfoliation"] },
+            "SONYA ALOE DEEP MOISTURIZING CREAM": { priceUsd: 45, cat: "skincare", desc: "Deep moisturizing with pine bark extract", benefits: ["Pine Bark Extract (OPCs)", "Strongest antioxidants", "Preserves collagen"], ingredients: ["Aloe Vera", "Pine Bark Extract", "Ceramides"], usage: "Use in evening after serum.", bestFor: ["Deep moisture"] }
+        };
+
+        const categoryNames = { combo: "Combo Packs", aloe: "Aloe Vera Drinks", supplements: "Nutritional Supplements", weight: "Weight Management", personal: "Personal Care", men: "Men's Health", women: "Women's Health", bee: "Bee Products", skincare: "Skin Care" };
+        let currentCategory = "aloe";
+        let viewingProduct = null;
+
+        // Combine all products into one array for grid display
+        const allProducts = Object.entries(productsDB);
+
+        function renderProductGrid() {
+            const productsList = allProducts.filter(([_, p]) => p.cat === currentCategory);
+            return `<div class="category-tabs" id="categoryTabs"></div><div class="product-grid">${productsList.map(([name, p]) => `<div class="product-card" onclick="showProductDetail('${name.replace(/'/g, "\\'")}')"><div class="product-name">${name}</div>${formatPrice(p.priceUsd)}<div class="product-desc">${p.desc}</div><small style="color:#008080;">Click for details →</small></div>`).join("")}</div>`;
+        }
+
+        function renderTabs() { document.getElementById("categoryTabs").innerHTML = Object.keys(categoryNames).map(cat => `<button class="cat-tab ${cat === currentCategory ? 'active' : ''}" onclick="switchCategory('${cat}')">${categoryNames[cat]}</button>`).join(""); }
+        function showProductDetail(productName) {
+            viewingProduct = productName;
+            const p = productsDB[productName];
+            if (!p) return;
+            document.getElementById("mainContainer").innerHTML = `<button class="back-to-grid" onclick="backToGrid()">← Back to All Products</button><div class="detail-view"><div style="display:flex; flex-wrap:wrap; gap:30px;"><div style="flex:1;"><div style="background:#008080; color:white; display:inline-block; padding:4px 16px; border-radius:30px; font-size:12px;">${categoryNames[p.cat]}</div><h1 class="detail-title">${productName}</h1>${formatPrice(p.priceUsd)}<div><a href="products.html" class="btn-back" onclick="event.preventDefault(); backToGrid();">← Back</a><a href="https://wa.me/2330544053165?text=I%20want%20to%20order%20${encodeURIComponent(productName)}" class="btn-order" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a></div></div></div><div class="detail-grid"><div class="detail-box"><h3>✅ Key Benefits</h3><ul>${p.benefits.map(b => `<li>✓ ${b}</li>`).join('')}</ul></div><div class="detail-box"><h3>📋 Key Ingredients</h3><ul>${p.ingredients.map(i => `<li>• ${i}</li>`).join('')}</ul></div><div class="detail-box"><h3>⏰ Usage Instructions</h3><p>${p.usage}</p></div><div class="detail-box"><h3>⭐ Best For</h3><ul>${p.bestFor.map(b => `<li>⭐ ${b}</li>`).join('')}</ul></div></div><div style="background:#E6F4F4; padding:20px; border-radius:20px; margin-top:25px; text-align:center;"><p style="font-weight:600;">📞 Need personalized advice? Chat with our health expert</p><a href="https://wa.me/2330544053165?text=I%20need%20more%20info%20about%20${encodeURIComponent(productName)}" class="btn-order" style="margin-top:10px; display:inline-block; background:#008080;">Chat on WhatsApp →</a></div></div>`;
+        }
+        function backToGrid() { viewingProduct = null; renderMainContent(); }
+        function switchCategory(cat) { currentCategory = cat; renderMainContent(); }
+        function renderMainContent() { if (viewingProduct) return; document.getElementById("mainContainer").innerHTML = renderProductGrid(); renderTabs(); }
+        const urlParams = new URLSearchParams(window.location.search);
+        const productParam = urlParams.get('product');
+        const catParam = urlParams.get('cat');
+        if (productParam && productsDB[productParam]) showProductDetail(productParam);
+        else if (catParam && categoryNames[catParam]) { currentCategory = catParam; renderMainContent(); }
+        else renderMainContent();
+    </script>
+</body>
+
+</html>
